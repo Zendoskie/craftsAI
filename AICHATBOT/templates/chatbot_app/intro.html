@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L&A Creative Crafts - Handmade Artisan Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f1eb;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(210, 180, 140, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 90, 43, 0.1) 0%, transparent 50%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Decorative craft elements */
+        .craft-decoration {
+            position: absolute;
+            opacity: 0.15;
+            font-size: 120px;
+            color: #8b5a3c;
+            z-index: 0;
+        }
+
+        .decoration-1 { top: 10%; left: 5%; transform: rotate(-15deg); }
+        .decoration-2 { top: 60%; right: 8%; transform: rotate(20deg); }
+        .decoration-3 { bottom: 15%; left: 10%; transform: rotate(-10deg); }
+
+        .intro-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .intro-container {
+            background: linear-gradient(145deg, #ffffff 0%, #faf8f5 100%);
+            border-radius: 30px;
+            box-shadow: 
+                0 25px 80px rgba(139, 90, 43, 0.15),
+                0 0 0 1px rgba(210, 180, 140, 0.2);
+            padding: 80px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #d2b48c 0%, #cd853f 50%, #8b5a3c 100%);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .intro-container > * {
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .logo-section {
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 700;
+            color: #8b5a3c;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo::after {
+            content: '✦';
+            position: absolute;
+            right: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 32px;
+            color: #cd853f;
+            opacity: 0.6;
+        }
+
+        .logo::before {
+            content: '✦';
+            position: absolute;
+            left: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 32px;
+            color: #cd853f;
+            opacity: 0.6;
+        }
+
+        .tagline {
+            font-size: 20px;
+            color: #a0826d;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .sub-tagline {
+            font-size: 16px;
+            color: #8b7355;
+            font-style: italic;
+            margin-bottom: 50px;
+        }
+
+        .description {
+            font-size: 18px;
+            color: #5a4a3a;
+            line-height: 1.9;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 35px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: #fffbf7;
+            padding: 35px 25px;
+            border-radius: 20px;
+            border: 2px solid #ede5d8;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #d2b48c, #cd853f);
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(139, 90, 43, 0.2);
+            border-color: #cd853f;
+        }
+
+        .feature-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: #8b5a3c;
+            margin-bottom: 12px;
+        }
+
+        .feature-text {
+            font-size: 15px;
+            color: #6b5d4f;
+            line-height: 1.7;
+        }
+
+        .cta-section {
+            margin-top: 50px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 60px;
+            background: linear-gradient(135deg, #cd853f 0%, #8b5a3c 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(139, 90, 43, 0.3);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(139, 90, 43, 0.4);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #9a8a7a;
+            margin-top: 25px;
+            font-style: italic;
+        }
+
+        .craft-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #f5e6d3;
+            color: #8b5a3c;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 30px;
+            border: 1px solid #e8d5c0;
+        }
+
+        @media (max-width: 768px) {
+            .intro-container {
+                padding: 50px 35px;
+            }
+
+            .logo {
+                font-size: 42px;
+            }
+
+            .logo::before,
+            .logo::after {
+                display: none;
+            }
+
+            .tagline {
+                font-size: 16px;
+            }
+
+            .description {
+                font-size: 16px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .craft-decoration {
+                font-size: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="craft-decoration decoration-1">✂</div>
+    <div class="craft-decoration decoration-2">🧵</div>
+    <div class="craft-decoration decoration-3">🪡</div>
+
+    <div class="intro-wrapper">
+        <div class="intro-container">
+            <div class="logo-section">
+                <div class="craft-badge">Handcrafted with Love</div>
+                <h1 class="logo">L&A Creative Crafts</h1>
+                <div class="tagline">Artisan Studio</div>
+                <div class="sub-tagline">Where Tradition Meets Creativity</div>
+            </div>
+            
+            <p class="description">
+                Welcome to our artisan workshop! We specialize in creating beautiful, one-of-a-kind handmade crafts and accessories. 
+                Each piece is carefully crafted with attention to detail, using traditional techniques passed down through generations. 
+                Our AI assistant is here to guide you through our collection, answer questions about our crafting process, 
+                and help you discover the perfect handmade treasure for your home or as a gift.
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🖐️</span>
+                    <div class="feature-title">Handcrafted Excellence</div>
+                    <div class="feature-text">Every item is meticulously made by hand, ensuring unique character and exceptional quality in each piece</div>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🎨</span>
+                    <div class="feature-title">Artisan Expertise</div>
+                    <div class="feature-text">Our skilled crafters use time-honored techniques combined with modern creativity to bring you stunning designs</div>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">💬</span>
+                    <div class="feature-title">Craft Assistant</div>
+                    <div class="feature-text">Get personalized guidance about our crafts, materials, techniques, and find the perfect handmade piece for you</div>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <a href="{% url 'chatbot_app:chat' %}" class="cta-button">Begin Your Craft Journey</a>
+                <p class="subtitle">Start a conversation with our artisan assistant</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
